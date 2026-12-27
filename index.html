@@ -47,12 +47,43 @@ button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 meter{width:100%;height:22px}
 b.hi{color:var(--hi)}
 table{width:100%;border-collapse:collapse}td{padding:8px 0;border-bottom:1px solid #8886}td+td{text-align:right}
+:root{color-scheme:dark}
+body{--bg:#0a0b10;--ink:#f3f1e9;--card:#15161d;--hi:#ff2b2b;background:radial-gradient(circle at 85% 20%,#3a0a0f,#0a0b10 55%) fixed;color:var(--ink);overflow-x:hidden}
+body::after,.tape{display:none}
+html{scroll-snap-type:y proximity}
+main{max-width:1100px}
+h1,h2{font-family:Figtree,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-shadow:none}
+h1{font-size:clamp(2.2rem,8vw,4.5rem)}h2{font-size:clamp(1.8rem,6vw,3.2rem)}
+#stage{border:1px solid #ff2b2b55;box-shadow:0 0 60px #b4000033;background:radial-gradient(circle,#3a0a0f,#0a0b10 75%)}
+.ev,.ev:nth-child(n){border-color:#b40000}
+#loader{background:#0a0b10}#loader u,#bar{background:#ff2b2b}
+.top{border-radius:0;background:#0a0b10ee}
+.red{display:inline-block;background:#b40000;color:#fff;border:0;border-radius:0;padding:16px 26px;font-weight:700;text-decoration:none}
+#home{position:relative}
+.huge{font:800 clamp(4rem,17vw,11rem)/.9 Figtree,system-ui,sans-serif;letter-spacing:-.05em;margin:12px 0;position:relative;z-index:1}
+.huge span{display:block}.huge span:nth-child(2){padding-left:.8em}
+.huge span:last-child{color:transparent;-webkit-text-stroke:1.5px #f3f1e9aa}
+.orb{position:absolute;right:0;top:18%;width:min(60vw,420px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff6e0,#8a8b8f 22%,#1b1c22 62%,#08090c);box-shadow:0 0 90px #b4000077;display:grid;place-items:center;font:800 7rem Figtree,sans-serif;text-shadow:6px 6px 0 #7a0000;opacity:.9}
+.orb i{position:absolute;inset:-12%;border:1px solid #ff2b2b88;border-radius:50%;animation:orbit 9s linear infinite}
+.orb i+i{inset:-2%;border-color:#fff5;animation-duration:13s;animation-direction:reverse}
+@keyframes orbit{from{transform:rotate(0) scaleX(.55)}to{transform:rotate(360deg) scaleX(.55)}}
+.band{background:#b40000;color:#fff;transform:rotate(-2deg);margin:24px -50vw;overflow:hidden;white-space:nowrap;font-weight:800;letter-spacing:.2em;padding:18px 0}
+.band div{display:inline-block;animation:run 25s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.tile{height:260px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#3b3c44,#0d0e12);font-size:5rem;filter:grayscale(1);transition:filter .4s,transform .4s}
+.tile:hover{filter:none;transform:translateY(-12px)}.tile b{font-size:1rem;color:#ff5a5a}
+.cta{background:#b40000;padding:48px 24px;margin:24px 0}
+dialog{background:#17181e;color:#f3f1e9;border:1px solid #fff3;padding:28px;width:min(90vw,420px)}dialog::backdrop{background:#000c}
+@media(prefers-reduced-motion:reduce){.orb i,.band div{animation:none}}
 </style></head><body><div id="loader" aria-hidden="true"><i>🏀</i><u></u><span>Warming up the courts…</span></div><main>
 <div id="bar"></div>
-<div class="top"><a href="#map">Map</a><a href="#crowd">Crowd</a><a href="#events">Events</a><a href="#book">Book</a><a href="#play">Play</a><a href="#price">Fees</a></div>
+<div class="top"><a href="#home">Home</a><a href="#map">Map</a><a href="#crowd">Crowd</a><a href="#events">Events</a><a href="#book">Book</a><a href="#play">Play</a><a href="#price">Fees</a></div>
+<section id="home"><p><b>VIT VELLORE / STUDENT SPORTS</b></p><div class="orb" aria-hidden="true">V<i></i><i></i></div><div class="huge"><span>GAME</span><span>WITHOUT</span><span>PAUSE.</span></div><p>Courts, crowds and teammates in one place.</p><p><button class="red" data-reg>Join the game ↘</button></p></section>
+<div class="band" aria-hidden="true"><div>PLAY TOGETHER ✳ TRAIN HARD ✳ SPIRIT OF VIT ✳ PLAY TOGETHER ✳ TRAIN HARD ✳ SPIRIT OF VIT ✳ </div></div>
 <section id="map">
+<p><b style="color:#ff2b2b">01</b> THE ARENA</p>
 <div class="tape"></div><h1>VIT Vellore Sports Hub</h1>
-<p>Find a court, check the crowd, fill your bottle. Student prototype: the map layout and figures are samples.</p>
+<p>Find a court, check the crowd, fill your bottle. Student prototype: venue locations are approximate, from Google Maps (some spaced apart to fit). Crowd figures are samples.</p>
 <div id="stage"></div>
 <nav></nav>
 </section>
@@ -62,25 +93,31 @@ table{width:100%;border-collapse:collapse}td{padding:8px 0;border-bottom:1px sol
 <p>Crowd (sample): <b class="hi" id="level"></b></p><meter id="meter" min="0" max="100" low="40" high="75" optimum="10"></meter>
 <p id="water"></p><button id="join">Join WhatsApp group</button><p id="msg"></p></div>
 </section>
+<section id="games"><p><b style="color:#ff2b2b">02</b> THE GAMES</p><h2>Pick your <span style="color:#ff2b2b">focus.</span></h2><div class="grid"><div class="card tile">⚽<b>FOOTBALL</b></div><div class="card tile">🏀<b>BASKETBALL</b></div><div class="card tile">🏸<b>BADMINTON</b></div></div></section>
 <section id="events"><h2>Tournaments</h2><p>Sample events, to be replaced with real ones.</p><div class="grid"><div class="card ev"><h3>Football 5-a-side</h3><p>15 January 2027. Teams of 5.</p></div><div class="card ev"><h3>3x3 basketball</h3><p>30 January 2027. Teams of 3.</p></div><div class="card ev"><h3>Badminton open</h3><p>13 February 2027. Singles and doubles.</p></div></div></section>
 <section id="book"><h2>Book a slot</h2><div class="card"><label>Venue<select id="bv"></select></label><label>Date<input id="bd" type="date"></label><label>Time<select id="bt"><option>6:00 AM</option><option>7:00 AM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option></select></label><button id="bk">Save slot</button><p id="bm" aria-live="polite">Demo only: this saves on your device and doesn’t reserve a court.</p></div><h2>Questions</h2><details><summary>Who can join?</summary><p>Add your club’s joining rules here.</p></details><details><summary>Do I need my own equipment?</summary><p>Add equipment details for each sport here.</p></details></section>
 <section id="play"><h2>Can’t decide?</h2><div class="card"><button id="spin">Spin for a sport</button><p id="got" aria-live="polite" style="font:700 1.6rem Unbounded,sans-serif"></p></div><h2>Water break</h2><div class="card"><button id="sip">I drank a glass</button><p id="cups" aria-live="polite">No glasses yet.</p></div></section>
 <section id="price"><h2>Fees</h2><div class="card"><table id="fees"></table></div><footer>VIT Vellore Sports Hub is a student project prototype, not an official VIT website. Figures shown are samples.</footer></section>
+<div class="cta"><h2>Make your mark.</h2><button data-reg>Join the game ↘</button></div>
 </main>
+<dialog id="reg"><h2>Step into <span style="color:#ff2b2b">the game.</span></h2><label>Name<input id="rn" autocomplete="name"></label><label>Sport<select id="rs"><option>Football</option><option>Basketball</option><option>Badminton</option><option>Swimming</option></select></label><button class="red" id="rok">Register</button> <button id="rx">Close</button><p id="rm" aria-live="polite">Demo only: nothing is sent or saved.</p></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 // Edit this list with real details: name, crowd %, water point, WhatsApp link, fee, x, z, colour, shape
 const V=[
-["Football ground",65,"North side of the ground","","To be added",-4,-2,0x2fa84f,"field"],
-["Basketball court",85,"Beside the court entrance","","To be added",2,-3,0xf27a1a,"court"],
-["Badminton hall",40,"Inside the lobby","","To be added",4,1,0x7b5cff,"hall"],
-["Swimming pool",25,"Near the changing rooms","","To be added",-1,2.5,0x18b7e6,"pool"],
-["Gym",70,"At the reception","","To be added",-5,2,0xe84a8a,"hall"]];
+["SJT Ground (football)",65,"To be added","","To be added",4.4,4.3,0x2fa84f,"field"],
+["VIT Play Ground",85,"To be added","","To be added",1.2,-4.3,0x7ac943,"field"],
+["Men’s Hostel Indoor Sports Complex",40,"To be added","","To be added",-1.4,.9,0x7b5cff,"hall"],
+["Men’s Swimming Pool",25,"To be added","","To be added",1.4,-1.7,0x18b7e6,"pool"],
+["Outdoor Gym",70,"To be added","","To be added",-1.6,-4.4,0xe84a8a,"court"],
+["Indoor Sports Room and tennis",35,"To be added","","To be added",-4.6,3.2,0xf27a1a,"court"]];
 const $=id=>document.getElementById(id),nav=document.querySelector('nav');let sel=0;
-function pick(i){sel=i;const v=V[i];$('name').textContent=v[0];$('meter').value=v[1];$('level').textContent=(v[1]>75?"Packed":v[1]>40?"Busy":"Free")+", "+v[1]+"%";$('water').textContent="Water filter (sample): "+v[2];$('msg').textContent="";[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+function pick(i){sel=i;const v=V[i];$('name').textContent=v[0];$('meter').value=v[1];$('level').textContent=(v[1]>75?"Packed":v[1]>40?"Busy":"Free")+", "+v[1]+"%";$('water').textContent="Water filter: "+v[2];$('msg').textContent="";[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
 V.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v[0];b.onclick=()=>pick(i);nav.append(b);const r=$('fees').insertRow();r.insertCell().textContent=v[0];r.insertCell().textContent=v[4]});
 $('join').onclick=()=>{const l=V[sel][3];if(l){window.open(l,'_blank','noopener')}else $('msg').textContent="The group link for this sport hasn’t been added yet."};
 pick(0);
+document.querySelectorAll('[data-reg]').forEach(b=>b.onclick=()=>$('reg').showModal());$('rx').onclick=()=>$('reg').close();
+$('rok').onclick=()=>{const n=$('rn').value.trim();$('rm').textContent=n?n+', your '+$('rs').value+' sign-up is a demo only. Nothing was sent.':'Enter your name first.'};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('wait',!e.isIntersecting)),{threshold:.12});document.querySelectorAll('section').forEach(s=>{s.classList.add('wait');io.observe(s)})}
 addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('bar').style.transform='scaleX('+(m>0?scrollY/m:0)+')'},{passive:true});
 V.forEach(v=>$('bv').add(new Option(v[0])));
@@ -96,8 +133,8 @@ scene.add(new T.HemisphereLight(0xffffff,0x223366,.85));const sun=new T.Directio
 const world=new T.Group();scene.add(world);
 function add(g,geo,c,x=0,y=0,z=0){const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:c,roughness:.6}));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;g.add(m);return m}
 const box=(w,h,d)=>new T.BoxGeometry(w,h,d),cyl=(r,h,s=16)=>new T.CylinderGeometry(r,r,h,s);
-add(world,cyl(7.5,.5,64),0x241046,0,-.3);
-[7.6,8.1].forEach((r,i)=>{add(world,new T.TorusGeometry(r,.06,8,96),i?0x18b7e6:0xff5fa2,0,-.2).rotation.x=Math.PI/2});
+add(world,cyl(7.5,.5,64),0x17181f,0,-.3);
+[7.6,8.1].forEach((r,i)=>{add(world,new T.TorusGeometry(r,.06,8,96),i?0xf3f1e9:0xff2b2b,0,-.2).rotation.x=Math.PI/2});
 add(world,box(13,.03,.6),0x555a66,0,0,0);add(world,box(.6,.03,11),0x555a66,.7,0,0);
 [[-2,-4.5],[-6,0],[5,-2],[3,4],[1.8,1.8],[-3,4.5],[6,2.5],[-1,-1.5]].forEach(([x,z])=>{add(world,cyl(.06,.5),0x7a4a22,x,.25,z);add(world,new T.IcosahedronGeometry(.35,0),0x2f7d43,x,.7,z)});
 const groups=V.map((v,i)=>{const g=new T.Group(),[,crowd,,,,x,z,c,s]=v;g.position.set(x,0,z);g.userData.i=i;world.add(g);
@@ -120,8 +157,8 @@ stage.onpointerup=e=>{down=null;if(Math.abs(e.clientX-start)>6)return;const r=re
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const kids=[0xff5fa2,0x18b7e6,0xffb000,0x7b5cff,0x2fa84f,0xf27a1a].map(c=>{const k=new T.Group();world.add(k);add(k,cyl(.1,.32),c,0,.28);add(k,new T.SphereGeometry(.11,10,8),0xd9a066,0,.56);add(k,box(.14,.18,.09),0x3a1456,0,.3,-.13);return k});
 const bus=new T.Group();world.add(bus);add(bus,box(1,.38,.42),0xffc400,0,.33);add(bus,box(.8,.14,.44),0x274b8f,0,.39);[-.32,.32].forEach(x=>[-.21,.21].forEach(z=>add(bus,cyl(.11,.06),0x222222,x,.12,z).rotation.x=Math.PI/2));
-const bball=add(world,new T.SphereGeometry(.17,16,12),0xf27a1a,2,.3,-3),fball=add(world,new T.IcosahedronGeometry(.17,1),0xffffff,-4,.3,-2);
+const bball=add(world,new T.SphereGeometry(.17,16,12),0xf27a1a,-1.4,.3,2),fball=add(world,new T.IcosahedronGeometry(.17,1),0xffffff,4.4,.3,4.3);
 const planes=[0,1,2].map(()=>{const p=new T.Group();world.add(p);add(p,new T.ConeGeometry(.16,.55,3),0xffffff).rotation.x=Math.PI/2;return p});
-ren.setAnimationLoop(t=>{const s=still?0:t/1000;groups.forEach((g,i)=>{const p=still?1:Math.min(1,Math.max(0,(t/1000-3.8-i*.6)/1.6));g.scale.setScalar(Math.max(.001,p*(2-p)));g.position.y=(1-p)*3});kids.forEach((k,i)=>{const a=s*.25+i*1.05;k.position.set(Math.sin(a)*6.4,Math.abs(Math.sin(s*7+i))*.07,Math.cos(a)*6.4);k.rotation.y=a+Math.PI/2});bus.position.x=Math.sin(s*.45)*5.5;bball.position.y=.3+Math.abs(Math.sin(s*3.5))*1.1;fball.position.x=-4+Math.sin(s*1.6)*.9;fball.rotation.z=-fball.position.x*6;planes.forEach((p,i)=>{const a=s*.5+i*2.1,r=3+i;p.position.set(Math.sin(a)*r,2.3+Math.sin(s*2+i)*.25,Math.cos(a)*r);p.rotation.y=a+Math.PI/2});if(!still&&down===null)angle+=.002;world.rotation.y=angle;const g=groups[sel];pin.position.set(g.position.x,1.9+(still?0:Math.sin(t/300)*.15),g.position.z);if(!still)pin.rotation.y=t/500;ren.render(scene,cam)});
+ren.setAnimationLoop(t=>{const s=still?0:t/1000;groups.forEach((g,i)=>{const p=still?1:Math.min(1,Math.max(0,(t/1000-3.8-i*.6)/1.6));g.scale.setScalar(Math.max(.001,p*(2-p)));g.position.y=(1-p)*3});kids.forEach((k,i)=>{const a=s*.25+i*1.05;k.position.set(Math.sin(a)*6.4,Math.abs(Math.sin(s*7+i))*.07,Math.cos(a)*6.4);k.rotation.y=a+Math.PI/2});bus.position.x=Math.sin(s*.45)*5.5;bball.position.y=.3+Math.abs(Math.sin(s*3.5))*1.1;fball.position.x=4.4+Math.sin(s*1.6)*.9;fball.rotation.z=-fball.position.x*6;planes.forEach((p,i)=>{const a=s*.5+i*2.1,r=3+i;p.position.set(Math.sin(a)*r,2.3+Math.sin(s*2+i)*.25,Math.cos(a)*r);p.rotation.y=a+Math.PI/2});if(!still&&down===null)angle+=.002;world.rotation.y=angle;const g=groups[sel];pin.position.set(g.position.x,1.9+(still?0:Math.sin(t/300)*.15),g.position.z);if(!still)pin.rotation.y=t/500;ren.render(scene,cam)});
 }catch(e){$('stage').textContent='3D could not load on this device. The venue buttons still work.'}
 </script></body></html>
